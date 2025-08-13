@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3 uid="uid://b562de7u63uc4"]
+
+[ext_resource type="PackedScene" uid="uid://4r0p871xs558" path="res://deathzone.tscn" id="1_nhxlj"]
+[ext_resource type="Texture2D" uid="uid://bca64id6faup5" path="res://brackeys_platformer_assets/sprites/slime_green.png" id="2_ios15"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0h4lq"]
+size = Vector2(12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0njj0"]
+atlas = ExtResource("2_ios15")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lakc5"]
+atlas = ExtResource("2_ios15")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8y7c8"]
+atlas = ExtResource("2_ios15")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6isv3"]
+atlas = ExtResource("2_ios15")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t6aym"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0njj0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lakc5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8y7c8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6isv3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="slime" type="Node2D"]
+
+[node name="deathzone" parent="." instance=ExtResource("1_nhxlj")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="deathzone"]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_0h4lq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_t6aym")

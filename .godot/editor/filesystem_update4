@@ -1,0 +1,7 @@
+res://scenes/game.tscn
+res://knight.gd
+res://scenes/knight.tscn
+res://scenes/platform.tscn
+res://scenes/coins.tscn
+res://deathzone.tscn
+res://slime.tscn

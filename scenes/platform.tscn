@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://c33dobnlkgukn"]
+
+[ext_resource type="Texture2D" uid="uid://ngpwhoae1tku" path="res://brackeys_platformer_assets/sprites/platforms.png" id="1_ec2hg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cti8y"]
+size = Vector2(32, 7)
+
+[node name="plat" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ec2hg")
+region_enabled = true
+region_rect = Rect2(16, 1, 32, 7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_cti8y")
+one_way_collision = true

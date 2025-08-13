@@ -1,0 +1,37 @@
+# Initialize the repository
+git init
+
+# Create .gitignore for Godot projects
+echo "# Godot-specific
+.export/
+.import/
+*.import
+export.cfg
+export_presets.cfg
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Backup and temp files
+*.tmp
+*.bak
+*.swp
+*.old
+*.orig
+" > .gitignore
+
+# Stage all files except ignored ones
+git add .
+
+# First commit
+git commit -m "Initial Godot project commit"
+
+# Add your GitHub repo (replace URL)
+git remote add origin https://github.com/USERNAME/REPO_NAME.git
+
+# Rename default branch to main
+git branch -M main
+
+# Push to GitHub
+git push -u origin main
